@@ -1,0 +1,19 @@
+/* 全站共用的手感設定（momowinwin.com 首頁、/momo-blog/、/MOMO_FinSphere/ 都會載入）
+   只放「怎麼動、怎麼回應」，不放顏色和版面；:where() 權重為 0，各頁自己的樣式永遠優先。 */
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+
+/* 點按不等「是不是要點兩下放大」，手指一碰就有反應（像 iOS 按鈕那樣變淡） */
+:where(a, button, summary, label, select, input, [role="button"], [role="tab"], [onclick]) { touch-action: manipulation; }
+@media (hover: none) {
+  :where(a[href], button:not(:disabled), summary, [role="button"], [role="tab"]):active { opacity: .55; }
+}
+
+/* 換頁時淡入淡出，不閃白畫面（Safari 18.2 以上；舊版瀏覽器照原本方式換頁） */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* 滑出畫面的循環動畫先停（由 momo-site.js 切換） */
+.momo-off * { animation-play-state: paused !important; }
